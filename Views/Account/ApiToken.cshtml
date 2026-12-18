@@ -1,0 +1,20 @@
+@{ ViewData["Title"] = "MCP / API Token"; var token = TempData["NewToken"] as string; }
+<h2>MCP / API Erişim Token'ı</h2>
+<p>Yapay zekâ asistanınız (Claude Desktop, VS Code, MCP Inspector) bu token ile <strong>yalnızca sizin verilerinize</strong> erişir.
+   Yeni token üretmek eskisini geçersiz kılar.</p>
+@if (token != null)
+{
+    <div class="alert alert-warning">
+        <p class="mb-1"><strong>Token'ınız (yalnızca bir kez gösterilir, kopyalayın):</strong></p>
+        <code class="user-select-all d-block p-2 bg-white border">@token</code>
+    </div>
+}
+<form asp-action="GenerateToken" method="post"><button class="btn btn-success">Yeni token üret</button></form>
+<hr />
+<h5>Kullanım</h5>
+<ul>
+    <li>MCP uç noktası: <code>@($"{Context.Request.Scheme}://{Context.Request.Host}/mcp")</code> (Streamable HTTP)</li>
+    <li>Başlık: <code>Authorization: Bearer &lt;token&gt;</code></li>
+    <li>MCP Inspector: <code>npx @@modelcontextprotocol/inspector</code></li>
+    <li>Araçlar: hizmetler, evcil_hayvanlarim, uygun_saatler, asi_takvimi, randevu_olustur, randevularim</li>
+</ul>
