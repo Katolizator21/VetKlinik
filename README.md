@@ -1,8 +1,8 @@
 # VetKlinik
 Veterinary Clinic Management System built with ASP.NET Core MVC
-B231210569
-Kanan Mammadov
-1B
+-B231210569
+-Kanan Mammadov
+-1B
 # VetKlinik
 
 ## Veterinary Clinic Management System
